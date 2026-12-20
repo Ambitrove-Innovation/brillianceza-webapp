@@ -147,12 +147,15 @@ const rawProducts: Product[] = [
     name: "BRILLIANCE GRILLZ T-SHIRT",
     price: 230.0,
     category: "tops",
-    images: ["brilliance-grillz-tshirt.jpg"],
-    sizes: ["Small", "Medium", "Large", "X-Large", "2X-Large"],
+    images: [
+      "brilliance-grillz-tshirt.jpg",
+      "brilliance-grillz-tshirt-rack.jpg",
+    ],
+    sizes: ["Small", "Medium", "Large"],
     colors: ["White", "Black", "Pink", "Blue"],
-    fit: "OVERSIZE",
+    fit: null,
     description:
-      "Customers love its oversize fit, giving Streetwear style all the way. Available for pre-order now.",
+      "Cropped fit tee featuring the bold Brilliance graphic. Available for pre-order now.",
     isPreOrder: true,
   },
   {
