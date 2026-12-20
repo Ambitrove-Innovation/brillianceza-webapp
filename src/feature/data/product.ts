@@ -142,6 +142,20 @@ const BLACK_FRIDAY_MARKDOWNS: Record<
 
 const rawProducts: Product[] = [
   {
+    id: "brilliance-grillz-tshirt",
+    // Placeholder name — update once the client confirms the official title
+    name: "BRILLIANCE GRILLZ T-SHIRT",
+    price: 230.0,
+    category: "tops",
+    images: ["brilliance-grillz-tshirt.jpg"],
+    sizes: ["Small", "Medium", "Large", "X-Large", "2X-Large"],
+    colors: ["White", "Black", "Pink", "Blue"],
+    fit: "OVERSIZE",
+    description:
+      "Customers love its oversize fit, giving Streetwear style all the way. Available for pre-order now.",
+    isPreOrder: true,
+  },
+  {
     id: "gum-elastic-wte-tshirt",
     name: "Gum Elastic W.T.E. T-SHIRT",
     price: 349.0,

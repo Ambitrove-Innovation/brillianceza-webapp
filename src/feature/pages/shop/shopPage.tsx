@@ -16,16 +16,23 @@ const ShopPage = () => {
       <Link
         to={`/product/${product.id}`}
         className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-        aria-label={`View ${product.name} ${product.isSoldOut ? "(Sold Out)" : `- ${formatPrice(product.price)}`}`}
+        aria-label={`View ${product.name} ${product.isSoldOut ? "(Sold Out)" : product.isPreOrder ? `(Pre-Order) - ${formatPrice(product.price)}` : `- ${formatPrice(product.price)}`}`}
       >
         <div className="transition-colors duration-300 relative">
           {/* Image */}
           <div className="w-full aspect-4/5 overflow-hidden relative bg-stone">
-            {getActiveMarkdown(product.markdown) && !product.isSoldOut && (
-              <div className="absolute top-2.5 left-2.5 z-10">
-                <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 shadow-md rounded-xs">
-                  SALE
-                </span>
+            {(getActiveMarkdown(product.markdown) || product.isPreOrder) && !product.isSoldOut && (
+              <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start">
+                {getActiveMarkdown(product.markdown) && (
+                  <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 shadow-md rounded-xs">
+                    SALE
+                  </span>
+                )}
+                {product.isPreOrder && (
+                  <span className="bg-ink text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 shadow-md rounded-xs">
+                    Pre-Order
+                  </span>
+                )}
               </div>
             )}
             <img

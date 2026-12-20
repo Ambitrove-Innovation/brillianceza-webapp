@@ -9,6 +9,7 @@ interface Product {
   fit: "OVERSIZE" | "RELAXED" | null;
   description: string;
   isSoldOut?: boolean;
+  isPreOrder?: boolean;
   markdown?: {
     salePrice: number;
     startDate: string;

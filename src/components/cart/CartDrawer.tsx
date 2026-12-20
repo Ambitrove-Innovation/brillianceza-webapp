@@ -182,6 +182,11 @@ export const CartDrawer = () => {
                             Sold Out
                           </span>
                         )}
+                        {item.product.isPreOrder && !item.product.isSoldOut && (
+                          <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-wider text-ink bg-stone border border-ink/20 px-1.5 py-0.5 rounded">
+                            Pre-Order
+                          </span>
+                        )}
                       </div>
                       <button
                         onClick={() => removeFromCart(item.id)}
