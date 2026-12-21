@@ -40,7 +40,7 @@ export const handleBuyNow = ({
   // Base message
   let message =
     "*New Order Request*\n\n" +
-    `*Product:* ${product.name} 👕\n` +
+    `*Product:* ${product.name}${product.isPreOrder ? " (PRE-ORDER)" : ""} 👕\n` +
     `*Size:* ${size}\n` +
     `*Color:* ${color}\n` +
     `*Quantity:* ${quantity}\n`;
@@ -141,7 +141,7 @@ export const handleCartWhatsAppCheckout = (
     const price = activeMarkdown ? activeMarkdown.salePrice : item.product.price;
     const lineTotal = price * item.quantity;
     
-    message += `${index + 1}. *${item.product.name}*\n`;
+    message += `${index + 1}. *${item.product.name}*${item.product.isPreOrder ? " (PRE-ORDER)" : ""}\n`;
     message += `   • Size: ${item.size} | Color: ${item.color}\n`;
     message += `   • Quantity: ${item.quantity} × R${price.toFixed(2)} = *R${lineTotal.toFixed(2)}*\n`;
     if (activeMarkdown) {

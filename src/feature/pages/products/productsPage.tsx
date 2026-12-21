@@ -65,7 +65,7 @@ const ProductDetailPage = () => {
     if (!currentProduct || currentProduct.isSoldOut) return;
     addToCart(currentProduct, selectedSize, selectedColor, quantity);
     showNotification(
-      `Added ${quantity}x ${currentProduct.name} to your bag! 🛍️`,
+      `Added ${quantity}x ${currentProduct.name}${currentProduct.isPreOrder ? " (Pre-Order)" : ""} to your bag! 🛍️`,
       "success",
     );
   };
@@ -115,13 +115,18 @@ const ProductDetailPage = () => {
 
           <div>
             <div className="flex flex-col gap-2 mb-6">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <h1 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">
                   {currentProduct.name}
                 </h1>
                 {currentProduct.isSoldOut && (
                   <span className="bg-red-600 text-white px-3 py-1 text-sm font-bold tracking-widest uppercase rounded">
                     Sold Out
+                  </span>
+                )}
+                {currentProduct.isPreOrder && !currentProduct.isSoldOut && (
+                  <span className="bg-ink text-white px-3 py-1 text-xs font-bold tracking-widest uppercase rounded-xs">
+                    Pre-Order
                   </span>
                 )}
               </div>
@@ -226,7 +231,7 @@ const ProductDetailPage = () => {
                 onClick={handleAddToCartClick}
                 className="w-full bg-ink hover:bg-neutral-800 active:scale-[0.99] text-white font-semibold text-sm uppercase tracking-[0.2em] py-4.5 rounded-none transition cursor-pointer flex items-center justify-center gap-2.5 shadow-md group">
                 <ShoppingBag className="w-4 h-4 transition-transform group-hover:scale-110" />
-                <span>Add to Bag</span>
+                <span>{currentProduct.isPreOrder ? "Pre-Order Now" : "Add to Bag"}</span>
               </button>
             )}
 
@@ -264,6 +269,13 @@ const ProductDetailPage = () => {
                     width={400}
                     height={400}
                   />
+                  {product.isPreOrder && !product.isSoldOut && (
+                    <div className="absolute top-2.5 left-2.5 z-10">
+                      <span className="bg-ink text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 shadow-md rounded-xs">
+                        Pre-Order
+                      </span>
+                    </div>
+                  )}
                   {product.isSoldOut && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-10 pointer-events-none rounded">
                       <span className="bg-black text-white px-4 py-1 text-sm font-bold tracking-widest uppercase -rotate-12 shadow-lg border border-white">
